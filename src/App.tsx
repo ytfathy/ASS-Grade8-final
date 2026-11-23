@@ -6,6 +6,7 @@
 import React, { useState, useEffect } from 'react';
 import { UNITS_DATA } from './data/curriculumUnits';
 import { QUESTIONS_DATABASE } from './data/questionsData';
+import { QUESTION_BANK } from './data/questionBank';
 import { AnswerEvaluationResult, ExamConfig, ExamResult, StudentProgress } from './types/assessment';
 import { soundEffects } from './utils/soundEffects';
 import { Navbar } from './components/Navbar';
@@ -81,6 +82,7 @@ export default function App() {
   const [activeExamConfig, setActiveExamConfig] = useState<ExamConfig | null>(null);
   const [activeExamQuestions, setActiveExamQuestions] = useState<typeof QUESTIONS_DATABASE>([]);
   const [lastExamResult, setLastExamResult] = useState<ExamResult | null>(null);
+  const [pendingExitTab, setPendingExitTab] = useState<string | null>(null);
   const [textbookModalOpen, setTextbookModalOpen] = useState<boolean>(false);
   const [selectedLessonForInfographic, setSelectedLessonForInfographic] = useState<string>('u1_l1');
   const [zakerLiMode, setZakerLiMode] = useState<'infographic' | 'poster'>('infographic');
@@ -284,10 +286,7 @@ export default function App() {
         activeTab={activeExamConfig ? 'generator' : activeTab}
         setActiveTab={(tab) => {
           if (activeExamConfig) {
-            if (confirm('أنت الآن داخل جلسة اختبار، هل تريد الخروج وفقدان التقدم الحالي؟')) {
-              setActiveExamConfig(null);
-              navigateToTab(tab);
-            }
+            setPendingExitTab(tab);
           } else {
             navigateToTab(tab);
           }
@@ -299,10 +298,7 @@ export default function App() {
         onOpenAdmin={() => navigateToTab('admin_infographics')}
         onOpenPosters={() => {
           if (activeExamConfig) {
-            if (confirm('أنت الآن داخل جلسة اختبار، هل تريد الخروج وفقدان التقدم الحالي؟')) {
-              setActiveExamConfig(null);
-              navigateToTab('poster');
-            }
+            setPendingExitTab('poster');
           } else {
             navigateToTab('poster');
           }
@@ -310,6 +306,35 @@ export default function App() {
         fontSize={fontSize}
         setFontSize={setFontSize}
       />
+
+      {/* In-page "leave exam?" dialog: native confirm() is blocked in some in-app browsers, which froze every nav button during an exam */}
+      {pendingExitTab && (
+        <div className="fixed inset-0 z-50 bg-slate-950/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="exit-exam-title">
+          <div className="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center">
+            <p id="exit-exam-title" className="font-black text-slate-900 mb-5">أنت الآن داخل جلسة اختبار، هل تريد الخروج وفقدان التقدم الحالي؟</p>
+            <div className="flex gap-3">
+              <button
+                autoFocus
+                onClick={() => setPendingExitTab(null)}
+                className="flex-1 bg-blue-700 hover:bg-blue-800 text-white font-black py-2.5 rounded-xl cursor-pointer"
+              >
+                متابعة الاختبار
+              </button>
+              <button
+                onClick={() => {
+                  const tab = pendingExitTab;
+                  setPendingExitTab(null);
+                  setActiveExamConfig(null);
+                  navigateToTab(tab);
+                }}
+                className="flex-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-black py-2.5 rounded-xl cursor-pointer"
+              >
+                خروج
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Global Textbook Page Lightbox Modal */}
       <TextbookPageModal
@@ -386,6 +411,15 @@ export default function App() {
               <WeeklyAssessmentsView
                 units={UNITS_DATA}
                 allQuestions={QUESTIONS_DATABASE}
+                onAnswerSubmit={handleAnswerSubmit}
+                onOpenInfographic={handleOpenLessonInfographic}
+              />
+            )}
+
+            {activeTab === 'question_bank' && (
+              <WeeklyAssessmentsView
+                units={UNITS_DATA}
+                allQuestions={QUESTION_BANK}
                 onAnswerSubmit={handleAnswerSubmit}
                 onOpenInfographic={handleOpenLessonInfographic}
               />

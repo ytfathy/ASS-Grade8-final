@@ -28,6 +28,13 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
     icon: '📅',
     description: 'الأداء الصفي والمنزلي ونماذج الامتحانات المعتمدة'
   },
+  {
+    id: 'question_bank',
+    label: 'بنك الأسئلة',
+    shortLabel: 'بنك الأسئلة',
+    icon: '🗂️',
+    description: 'كل أسئلة التقييمات الأسبوعية في صورة اختيار من متعدد'
+  },
   { 
     id: 'skills', 
     label: 'التدريب حسب المهارة', 

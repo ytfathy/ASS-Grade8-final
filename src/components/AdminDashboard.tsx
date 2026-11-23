@@ -96,12 +96,18 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   };
 
   // Reset to textbook master
+  // Two-step confirm instead of native confirm(), which some in-app browsers block
+  const [confirmReset, setConfirmReset] = useState(false);
   const handleResetDefaults = () => {
-    if (confirm('هل أنت متأكد من استعادة النسخة الأصلية المعتمدة لجميع الإنفوجرافيك؟')) {
-      InfographicGenerator.resetToDefault();
-      refreshList();
-      setFeedbackMessage('تمت استعادة الإنفوجرافيك الأصلي المعتمد لجميع الدروس.');
+    if (!confirmReset) {
+      setConfirmReset(true);
+      setFeedbackMessage('هل أنت متأكد من استعادة النسخة الأصلية المعتمدة لجميع الإنفوجرافيك؟ اضغط الزر مرة أخرى للتأكيد.');
+      return;
     }
+    setConfirmReset(false);
+    InfographicGenerator.resetToDefault();
+    refreshList();
+    setFeedbackMessage('تمت استعادة الإنفوجرافيك الأصلي المعتمد لجميع الدروس.');
   };
 
   const totalCount = infographics.length;

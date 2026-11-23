@@ -2,13 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MAIN_NAV_ITEMS, getNavItemById, isValidTabId, resolveTabDestination } from './navigationConfig';
 
-test('navigation items list contains all 7 core modules including smart generator', () => {
-  assert.equal(MAIN_NAV_ITEMS.length, 7);
+test('navigation items list contains all 8 core modules including smart generator', () => {
+  assert.equal(MAIN_NAV_ITEMS.length, 8);
   
   const ids = MAIN_NAV_ITEMS.map(item => item.id);
   assert.ok(ids.includes('home'), 'Must include home');
   assert.ok(ids.includes('zaker_li'), 'Must include zaker_li');
   assert.ok(ids.includes('weekly'), 'Must include weekly');
+  assert.ok(ids.includes('question_bank'), 'Must include question_bank (بنك الأسئلة)');
   assert.ok(ids.includes('skills'), 'Must include skills');
   assert.ok(ids.includes('generator'), 'Must include generator (منشئ الامتحانات الذكي)');
   assert.ok(ids.includes('progress'), 'Must include progress');

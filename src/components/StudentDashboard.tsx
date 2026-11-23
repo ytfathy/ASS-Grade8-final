@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { StudentProgress } from '../types/assessment';
 import { getStudentRank } from '../utils/arabicValidation';
 
@@ -15,6 +15,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
   onResetProgress,
   totalQuestionsBank,
 }) => {
+  const [confirmReset, setConfirmReset] = useState(false);
   const rank = getStudentRank(progress.points);
   const answeredCount = progress.answeredQuestionIds.length;
   const correctCount = progress.correctQuestionIds.length;
@@ -153,15 +154,22 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
 
       {/* Reset progress */}
       <div className="text-center pt-4">
+        {/* Two-step confirm instead of native confirm(), which some in-app browsers block */}
         <button
           onClick={() => {
-            if (confirm('هل أنت متأكد من رغبتك في إعادة ضبط وحذف سجل درجاتك والبدء من جديد؟')) {
+            if (confirmReset) {
+              setConfirmReset(false);
               onResetProgress();
+            } else {
+              setConfirmReset(true);
             }
           }}
+          onBlur={() => setConfirmReset(false)}
           className="text-xs text-rose-600 hover:text-rose-800 font-bold transition-colors"
         >
-          🗑️ إعادة ضبط كل التقدم والبدء من جديد
+          {confirmReset
+            ? '⚠️ هل أنت متأكد؟ اضغط مرة أخرى لحذف سجل درجاتك نهائياً'
+            : '🗑️ إعادة ضبط كل التقدم والبدء من جديد'}
         </button>
       </div>
 
