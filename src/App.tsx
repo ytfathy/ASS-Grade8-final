@@ -12,6 +12,7 @@ import { soundEffects } from './utils/soundEffects';
 import { Navbar } from './components/Navbar';
 import { HomeHero } from './components/HomeHero';
 import { WeeklyAssessmentsView } from './components/WeeklyAssessmentsView';
+import { NovemberReviewView } from './components/NovemberReviewView';
 import { SkillPracticeView } from './components/SkillPracticeView';
 import { SmartExamGenerator } from './components/SmartExamGenerator';
 import { ActiveExam } from './components/ActiveExam';
@@ -83,6 +84,7 @@ export default function App() {
   const [activeExamQuestions, setActiveExamQuestions] = useState<typeof QUESTIONS_DATABASE>([]);
   const [lastExamResult, setLastExamResult] = useState<ExamResult | null>(null);
   const [pendingExitTab, setPendingExitTab] = useState<string | null>(null);
+  const [lastExamFromBank, setLastExamFromBank] = useState<boolean>(false);
   const [textbookModalOpen, setTextbookModalOpen] = useState<boolean>(false);
   const [selectedLessonForInfographic, setSelectedLessonForInfographic] = useState<string>('u1_l1');
   const [zakerLiMode, setZakerLiMode] = useState<'infographic' | 'poster'>('infographic');
@@ -213,7 +215,8 @@ export default function App() {
 
   // Launch customized exam
   const handleStartExam = (config: ExamConfig) => {
-    let pool = QUESTIONS_DATABASE.filter(q => config.selectedLessonIds.includes(q.lessonId));
+    setLastExamFromBank(Boolean(config.fromQuestionBank));
+    let pool = (config.fromQuestionBank ? QUESTION_BANK : QUESTIONS_DATABASE).filter(q => config.selectedLessonIds.includes(q.lessonId));
 
     if (config.randomize) {
       pool = [...pool].sort(() => Math.random() - 0.5);
@@ -274,6 +277,7 @@ export default function App() {
       mode: 'formal',
       durationMinutes: 20,
       randomize: true,
+      fromQuestionBank: lastExamFromBank,
     };
     handleStartExam(config);
   };
@@ -411,6 +415,13 @@ export default function App() {
               <WeeklyAssessmentsView
                 units={UNITS_DATA}
                 allQuestions={QUESTIONS_DATABASE}
+                onAnswerSubmit={handleAnswerSubmit}
+                onOpenInfographic={handleOpenLessonInfographic}
+              />
+            )}
+
+            {activeTab === 'november_review' && (
+              <NovemberReviewView
                 onAnswerSubmit={handleAnswerSubmit}
                 onOpenInfographic={handleOpenLessonInfographic}
               />

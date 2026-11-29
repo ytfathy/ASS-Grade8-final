@@ -67,6 +67,7 @@ export interface ExamConfig {
   durationMinutes: number;
   randomize: boolean;
   selectedTypes?: QuestionType[];
+  fromQuestionBank?: boolean; // true: use the MCQ versions from بنك الأسئلة instead of the original questions
 }
 
 export type EvaluationStatus = 'correct' | 'partially_correct' | 'incorrect';

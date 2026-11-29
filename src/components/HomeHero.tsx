@@ -42,6 +42,14 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
             {/* Quick Action CTAs */}
             <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-3.5 pt-3 sm:pt-4">
               <button
+                onClick={() => onStartMode('november_review')}
+                className="w-full sm:w-auto justify-center bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black px-5 py-3 sm:px-6 sm:py-3.5 rounded-2xl shadow-lg shadow-emerald-500/30 transition-all flex items-center gap-2 cursor-pointer active:scale-95 ring-2 ring-emerald-300/50"
+              >
+                <span>📝</span>
+                <span>مراجعة نوفمبر</span>
+              </button>
+
+              <button
                 onClick={() => onStartMode('poster')}
                 className="w-full sm:w-auto justify-center bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-amber-950 font-black px-5 py-3 sm:px-6 sm:py-3.5 rounded-2xl shadow-lg shadow-amber-400/30 transition-all flex items-center gap-2 cursor-pointer active:scale-95 ring-2 ring-amber-300/50"
               >

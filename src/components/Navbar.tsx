@@ -188,10 +188,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               />
             </div>
             <div className="min-w-0">
-              <span className="hidden sm:block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-800">
+              <span className="hidden md:block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-800">
                 International Education Egypt
               </span>
-              <h1 className="text-xs sm:text-sm lg:text-base font-black text-slate-900 group-hover:text-blue-700 transition-colors truncate max-w-[140px] xs:max-w-[190px] sm:max-w-none">
+              {/* Below md the header buttons need the room; the logo stays visible and the title stays readable by screen readers */}
+              <h1 className="sr-only md:not-sr-only md:whitespace-nowrap text-xs sm:text-sm lg:text-base font-black text-slate-900 group-hover:text-blue-700 transition-colors truncate md:max-w-[200px] lg:max-w-none">
                 منصة التقييمات والأداءات التفاعلية
               </h1>
             </div>
@@ -209,7 +210,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               aria-label="تسجيل الخروج"
             >
               <LogOut className="w-3.5 h-3.5" />
-              <span className="hidden xl:inline">خروج</span>
+              <span className="sr-only">خروج</span>
             </a>
 
             {/* Font Size Adjuster Control */}
@@ -218,7 +219,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="flex items-center bg-slate-100/90 border border-slate-200/90 rounded-2xl p-0.5 sm:p-1 gap-0.5 shadow-2xs"
                 title="التحكم في حجم الخط لكامل المنصة للقراءة المريحة"
               >
-                <span className="text-[11px] font-black text-slate-500 px-1 hidden xl:inline">
+                <span className="text-[11px] font-black text-slate-500 px-1 sr-only">
                   حجم الخط:
                 </span>
                 <button
@@ -283,7 +284,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               ) : (
                 <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-700" />
               )}
-              <span className="hidden xl:inline">{muted ? 'صامت' : 'الصوت'}</span>
+              <span className="sr-only">{muted ? 'صامت' : 'الصوت'}</span>
             </button>
 
             {/* USER REQUESTED: الدرس في صورة */}
@@ -299,7 +300,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               aria-label="الدرس في صورة"
             >
               <span>🖼️</span>
-              <span className="hidden sm:inline">الدرس في صورة</span>
+              <span className="hidden xl:inline">الدرس في صورة</span>
             </button>
 
             {/* Textbook button */}
@@ -311,8 +312,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 title="تصفح جميع صفحات كتاب التقييمات الـ 68 بدقة عالية"
               >
                 <BookOpen className="w-3.5 h-3.5 text-blue-700" />
-                <span className="hidden md:inline">الكتاب (68 ص)</span>
-                <span className="md:hidden">الكتاب</span>
+                <span className="hidden xl:inline">الكتاب (68 ص)</span>
+                <span className="sr-only xl:hidden">الكتاب</span>
               </button>
             )}
 
@@ -339,12 +340,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               {isAppFullscreen ? (
                 <>
                   <Minimize2 className="w-3.5 h-3.5 text-blue-600" />
-                  <span className="hidden xl:inline">تصغير</span>
+                  <span className="sr-only">تصغير</span>
                 </>
               ) : (
                 <>
                   <Maximize2 className="w-3.5 h-3.5 text-slate-600" />
-                  <span className="hidden xl:inline">ملء الشاشة</span>
+                  <span className="sr-only">ملء الشاشة</span>
                 </>
               )}
             </button>
@@ -361,7 +362,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <div className="text-right">
                 <div className="text-xs sm:text-sm font-black text-amber-950 flex items-center gap-0.5">
                   <span>{points}</span>
-                  <span className="text-[10px] sm:text-xs text-amber-900 hidden sm:inline">نقطة</span>
+                  <span className="text-[10px] sm:text-xs text-amber-900 hidden xl:inline">نقطة</span>
                 </div>
               </div>
             </button>

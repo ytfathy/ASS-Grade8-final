@@ -17,6 +17,7 @@ export const SmartExamGenerator: React.FC<SmartExamGeneratorProps> = ({
   const [mode, setMode] = useState<'practice' | 'formal' | 'revision'>('formal');
   const [durationMinutes, setDurationMinutes] = useState<number>(20);
   const [randomize, setRandomize] = useState<boolean>(true);
+  const [fromQuestionBank, setFromQuestionBank] = useState<boolean>(false);
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [selectedSkillFilter, setSelectedSkillFilter] = useState<string>('all');
 
@@ -101,6 +102,7 @@ export const SmartExamGenerator: React.FC<SmartExamGeneratorProps> = ({
       mode,
       durationMinutes,
       randomize,
+      fromQuestionBank,
     });
   };
 
@@ -268,6 +270,38 @@ export const SmartExamGenerator: React.FC<SmartExamGeneratorProps> = ({
                 onChange={(e) => setExamTitle(e.target.value)}
                 className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               />
+            </div>
+
+            {/* Question Source */}
+            <div className="mb-4">
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                مصدر الأسئلة:
+              </label>
+              <div className="space-y-2">
+                {[
+                  { value: false, title: '📅 أسئلة التقييمات الأسبوعية', hint: 'نفس أسئلة الكتاب بكل أنواعها (مقالي، أكمل، علل...)' },
+                  { value: true, title: '🗂️ بنك الأسئلة فقط', hint: 'كل الأسئلة اختيار من متعدد' },
+                ].map(opt => (
+                  <label
+                    key={String(opt.value)}
+                    className={`flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer text-xs transition-all ${
+                      fromQuestionBank === opt.value ? 'border-blue-600 bg-blue-50 text-blue-900 font-bold' : 'border-slate-200 text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="questionSource"
+                      checked={fromQuestionBank === opt.value}
+                      onChange={() => setFromQuestionBank(opt.value)}
+                      className="mt-0.5"
+                    />
+                    <span>
+                      <span className="block">{opt.title}</span>
+                      <span className="block font-normal text-slate-500">{opt.hint}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
             </div>
 
             {/* Exam Mode */}
