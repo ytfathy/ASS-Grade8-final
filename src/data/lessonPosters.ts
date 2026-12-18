@@ -8,6 +8,7 @@ export interface LessonPoster {
   imageSrc: string;
   pageRange: string;
   whiteboardSrc?: string;
+  extraImages?: string[];
 }
 
 export const LESSON_POSTERS: Record<string, LessonPoster> = {
@@ -81,6 +82,7 @@ export const LESSON_POSTERS: Record<string, LessonPoster> = {
     imageSrc: '/assets/aistudio/___________________________________11bc0896.png',
     pageRange: '72 - 81',
     whiteboardSrc: '/whiteboards/u3_l1-l2.html',
+    extraImages: ['/assets/aistudio/u3_l1_forests_compare.jpg'],
   },
   u3_l2: {
     lessonId: 'u3_l2',
@@ -92,6 +94,7 @@ export const LESSON_POSTERS: Record<string, LessonPoster> = {
     imageSrc: '/assets/aistudio/___________________________________________871a17a6.png',
     pageRange: '82 - 91',
     whiteboardSrc: '/whiteboards/u3_l1-l2.html#l2',
+    extraImages: ['/assets/aistudio/u3_l2_grasslands_compare.jpg'],
   },
   u3_l3: {
     lessonId: 'u3_l3',

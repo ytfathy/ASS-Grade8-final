@@ -516,6 +516,24 @@ export const ZakerLiView: React.FC<ZakerLiViewProps> = ({
                 </span>
               </div>
             </div>
+
+            {currentPoster.extraImages?.map((src, i) => (
+              <a
+                key={src}
+                href={src}
+                target="_blank"
+                rel="noopener"
+                title="فتح الصورة بالحجم الكامل"
+                className="block mt-4 rounded-2xl overflow-hidden border-2 border-slate-200/90 shadow-xl bg-slate-900"
+              >
+                <img
+                  src={src}
+                  alt={`${currentPoster.posterTitle} - صورة إضافية ${i + 1}`}
+                  loading="lazy"
+                  className="w-full h-auto object-contain max-h-[75vh] mx-auto"
+                />
+              </a>
+            ))}
           </div>
         </div>
       )}
