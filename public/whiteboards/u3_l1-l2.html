@@ -95,7 +95,7 @@ button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
       <div>
         <button id="prev">السابق</button>
         <button id="redo">أعد الرسم</button>
-        <button id="spk" aria-pressed="false" hidden>اقرأ لي بصوت</button>
+        <button id="spk" aria-pressed="true">صوت المدرس</button>
       </div>
       <button id="next" class="p">التالي</button>
     </div>
@@ -271,12 +271,11 @@ const Q=[
 
 const N=B.length,$=s=>document.querySelector(s);
 const tag=$('#tag'),bt=$('#bt'),kw=$('#kw'),sv=$('#sv'),say=$('#say'),dots=$('#dots'),stage=$('#stage'),quiz=$('#quiz'),spk=$('#spk');
-let cur=0,tok=0,voice=null,talk=false,qi=0,score=0,timer=0;
-const hasTTS='speechSynthesis' in window;
+let cur=0,tok=0,talk=true,qi=0,score=0,timer=0,aud=null;
 
 function dotsR(){dots.innerHTML=[...B,{t:'اختبر نفسك'}].map((b,i)=>`<button data-i="${i}" class="${i===cur?'cur':''} ${b.l===2?'l2':''} ${i===N?'qz':''}" aria-label="${i<N?'لوح '+(i+1)+': ':''}${b.t}"${i===cur?' aria-current="true"':''}></button>`).join('')}
 function tabs(){const s=cur===N?2:cur>=7?1:0;[0,1,2].forEach(i=>$('#n'+i).setAttribute('aria-current',String(i===s)))}
-function stop(){tok++;clearTimeout(timer);if(hasTTS)speechSynthesis.cancel()}
+function stop(){tok++;clearTimeout(timer);if(aud){aud.ontimeupdate=aud.onended=null;aud.pause();aud=null}}
 function go(i){stop();cur=Math.max(0,Math.min(N,i));dotsR();tabs();$('#prev').disabled=cur===0;$('#next').disabled=cur===N;
  if(cur===N){stage.hidden=true;quiz.hidden=false;showQ();return}
  stage.hidden=false;quiz.hidden=true;draw()}
@@ -286,14 +285,18 @@ function draw(){stop();const b=B[cur],t=tok;
  sv.querySelectorAll('path,circle,ellipse,rect').forEach(e=>{if(e.classList.contains('nf'))e.classList.add('fd');else{e.setAttribute('pathLength','1');e.classList.add('ln')}});
  sv.querySelectorAll('text').forEach(e=>e.classList.add('fd'));
  sv.querySelectorAll('g[data-s]').forEach(g=>{let d=0;g.querySelectorAll('.ln,.fd').forEach(e=>{e.style.animationDelay=(d+=.22).toFixed(2)+'s'})});
- step(0,t)}
-function step(k,t){if(t!==tok)return;const b=B[cur],s=b.s[k];if(!s)return;
+ talk?voiced(t):step(0,t)}
+// one ElevenLabs clip per board; steps advance at each line's share of the clip's length
+function voiced(t){const L=B[cur].s.map(s=>s.say.length),T=L.reduce((a,c)=>a+c,0);let acc=0,k=0;const st=L.map(l=>{const v=acc/T;acc+=l;return v});
+ const a=aud=new Audio('audio/b'+String(cur).padStart(2,'0')+'.mp3');
+ const tick=()=>{if(t!==tok||!a.duration)return;while(k<st.length&&st[k]*a.duration<=a.currentTime+.15)show(k++)};
+ a.ontimeupdate=tick;a.onended=()=>{while(k<st.length)show(k++)};
+ a.play().then(tick).catch(()=>{if(t!==tok)return;talk=false;spk.setAttribute('aria-pressed','false');spk.textContent='شغّل صوت المدرس';step(0,t)})}
+function step(k,t){if(t!==tok)return;const s=B[cur].s[k];if(!s)return;show(k);timer=setTimeout(()=>step(k+1,t),Math.max(3000,s.say.length*60))}
+function show(k){const s=B[cur].s[k];
  const g=sv.querySelector(`g[data-s="${k}"]`);if(g)g.classList.add('on');
  s.w.forEach((w,j)=>{const li=document.createElement('li');li.textContent=w;if(j===0&&(k===0||s.w.length>1))li.className='h';if(s.x&&j>0)li.className='x';li.style.animationDelay=(j*.9)+'s';kw.append(li)});
- say.textContent=s.say;
- const nx=()=>{if(t===tok)timer=setTimeout(()=>step(k+1,t),600)};
- if(talk&&voice){const u=new SpeechSynthesisUtterance(s.say);u.voice=voice;u.lang=voice.lang;u.rate=.95;u.onend=nx;u.onerror=nx;speechSynthesis.speak(u)}
- else timer=setTimeout(()=>step(k+1,t),Math.max(3000,s.say.length*60))}
+ say.textContent=s.say}
 
 function showQ(){
  if(qi>=Q.length){const m=score===Q.length?'ممتاز! فاهم الدرسين كويس جدًا، كمّل كده.':score>=4?'شغل حلو جدًا! راجع اللوح اللي غلطت فيه وهتقفل الدرجة.':'ولا يهمك، ارجع للألواح تاني وبعدين جرّب الاختبار من الأول، هتلاقي نفسك أحسن.';
@@ -309,9 +312,7 @@ function showQ(){
    :`<b>قربت!</b> ${q.e}<div><button id="qb">ارجع للوح: ${B[q.b].t}</button><button class="p" id="qn">${qi<Q.length?'السؤال اللي بعده':'شوف النتيجة'}</button></div>`;
   $('#qn').onclick=showQ;const qb=$('#qb');if(qb)qb.onclick=()=>go(q.b);$('#qn').focus()})}
 
-function pickV(){const v=speechSynthesis.getVoices();voice=v.find(x=>/^ar[-_]EG/i.test(x.lang))||v.find(x=>/^ar/i.test(x.lang))||null;spk.hidden=!voice}
-if(hasTTS){pickV();speechSynthesis.addEventListener('voiceschanged',pickV)}
-spk.onclick=()=>{talk=!talk;spk.setAttribute('aria-pressed',String(talk));if(cur<N)draw()};
+spk.onclick=()=>{talk=!talk;spk.setAttribute('aria-pressed',String(talk));spk.textContent=talk?'صوت المدرس':'شغّل صوت المدرس';if(cur<N)draw()};
 $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);$('#redo').onclick=()=>cur<N?draw():(qi=0,score=0,showQ());
 dots.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(+b.dataset.go));
