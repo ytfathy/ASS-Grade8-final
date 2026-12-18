@@ -4864,8 +4864,8 @@ export const QUESTIONS_DATABASE: Question[] = [
     "skillCategory": "النظم البيئية والمناخ",
     "questionType": "map_analysis",
     "prompt": "التقييم الأسبوعي (نموذج أ): لاحظ خريطة قارتي آسيا وأوروبا ثم أجب: يشير الجزء المظلل إلى نظام غابات: .................",
-    "correctAnswer": "الغابات الموسمية",
-    "explanation": "التظليل يشير لجنوب وشرق آسيا (الهند وجنوب الصين).",
+    "correctAnswer": "الغابات المدارية المطيرة",
+    "explanation": "التظليل يشمل جزر جنوب شرق آسيا (إندونيسيا والملايو) والساحل الغربي للهند.",
     "difficulty": "سهل",
     "pageCrop": {
       "pageNumber": 36,
@@ -4873,8 +4873,9 @@ export const QUESTIONS_DATABASE: Question[] = [
       "height": 22
     },
     "acceptableAnswers": [
-      "الغابات الموسمية",
-      "الموسمية"
+      "الغابات المدارية المطيرة",
+      "المدارية المطيرة",
+      "الاستوائية"
     ]
   },
   {
@@ -4958,8 +4959,8 @@ export const QUESTIONS_DATABASE: Question[] = [
     "skillCategory": "النظم البيئية والمناخ",
     "questionType": "map_analysis",
     "prompt": "التقييم الأسبوعي (نموذج ب): لاحظ الخريطة: يشير الجزء المظلل إلى نظام غابات: .................",
-    "correctAnswer": "الغابات المدارية المطيرة",
-    "explanation": "التظليل يتركز في جزر إندونيسيا على خط الاستواء.",
+    "correctAnswer": "غابات البحر المتوسط",
+    "explanation": "التظليل يوضح السواحل المحيطة بالبحر المتوسط في جنوب أوروبا وغرب آسيا.",
     "difficulty": "سهل",
     "pageCrop": {
       "pageNumber": 36,
@@ -4967,9 +4968,8 @@ export const QUESTIONS_DATABASE: Question[] = [
       "height": 22
     },
     "acceptableAnswers": [
-      "الغابات المدارية المطيرة",
-      "المدارية المطيرة",
-      "الاستوائية"
+      "غابات البحر المتوسط",
+      "البحر المتوسط"
     ]
   },
   {
@@ -5053,8 +5053,8 @@ export const QUESTIONS_DATABASE: Question[] = [
     "skillCategory": "النظم البيئية والمناخ",
     "questionType": "map_analysis",
     "prompt": "التقييم الأسبوعي (نموذج ج): لاحظ خريطة قارتي آسيا وأوروبا ثم أجب: يشير الجزء المظلل على الخريطة إلى نظام غابات: .................",
-    "correctAnswer": "غابات البحر المتوسط",
-    "explanation": "التظليل يوضح السواحل المحيطة بالبحر الأبيض المتوسط في جنوب أوروبا وغرب آسيا.",
+    "correctAnswer": "الغابات الموسمية",
+    "explanation": "التظليل يشمل الهند وجنوب شرق آسيا وجنوب الصين (جنوب وشرق آسيا).",
     "difficulty": "سهل",
     "pageCrop": {
       "pageNumber": 37,
@@ -5062,8 +5062,8 @@ export const QUESTIONS_DATABASE: Question[] = [
       "height": 22
     },
     "acceptableAnswers": [
-      "غابات البحر المتوسط",
-      "البحر المتوسط"
+      "الغابات الموسمية",
+      "الموسمية"
     ]
   },
   {
@@ -5472,8 +5472,8 @@ export const QUESTIONS_DATABASE: Question[] = [
     "skillCategory": "النظم البيئية والمناخ",
     "questionType": "map_analysis",
     "prompt": "التقييم الأسبوعي (نموذج ج): أكمل: يتواجد الحيوان بالصورة التي أمامك (الدب القطبي) في نظام: .................",
-    "correctAnswer": "نظام الحشائش الباردة (التندرا والجليد القطبي)",
-    "explanation": "يعيش الدب القطبي في النطاق القطبي المتجمد شمال أوراسيا.",
+    "correctAnswer": "الغابات الصنوبرية (المخروطية)",
+    "explanation": "السؤال في الكتاب: يتواجد الحيوان بالصورة في نظام غابات، والدب القطبي من حيوانات نظام الغابات الصنوبرية المخروطية (مع الرنة ونقار الخشب).",
     "difficulty": "سهل",
     "pageCrop": {
       "pageNumber": 40,
@@ -5481,9 +5481,10 @@ export const QUESTIONS_DATABASE: Question[] = [
       "height": 20
     },
     "acceptableAnswers": [
-      "التندرا",
-      "الصحاري الباردة",
-      "الحشائش الباردة"
+      "الغابات الصنوبرية",
+      "الصنوبرية",
+      "المخروطية",
+      "التايجا"
     ]
   },
   {
@@ -5846,8 +5847,8 @@ export const QUESTIONS_DATABASE: Question[] = [
     "skillCategory": "النظم البيئية والمناخ",
     "questionType": "map_analysis",
     "prompt": "التقييم الأسبوعي (نموذج أ): لاحظ خريطة قارتي آسيا وأوروبا ثم أجب: يشير الجزء المظلل على الخريطة إلى نظام حشائش: .................",
-    "correctAnswer": "حشائش الإستبس المعتدلة",
-    "explanation": "يمتد نطاق الإستبس في السهول الوسطى المعتدلة لأوراسيا.",
+    "correctAnswer": "الحشائش الباردة (التندرا)",
+    "explanation": "التظليل شريط على سواحل أقصى شمال آسيا وأوروبا داخل الدائرة القطبية الشمالية.",
     "difficulty": "سهل",
     "pageCrop": {
       "pageNumber": 43,
@@ -5855,9 +5856,9 @@ export const QUESTIONS_DATABASE: Question[] = [
       "height": 22
     },
     "acceptableAnswers": [
-      "الإستبس",
-      "حشائش الإستبس",
-      "الحشائش المعتدلة"
+      "الحشائش الباردة",
+      "التندرا",
+      "الحشائش الباردة (التندرا)"
     ]
   },
   {
@@ -5941,8 +5942,8 @@ export const QUESTIONS_DATABASE: Question[] = [
     "skillCategory": "النظم البيئية والمناخ",
     "questionType": "map_analysis",
     "prompt": "التقييم الأسبوعي (نموذج ب): لاحظ خريطة قارتي آسيا وأوروبا ثم أجب: يشير الجزء المظلل على الخريطة إلى نظام حشائش: .................",
-    "correctAnswer": "الحشائش الحارة (السافانا)",
-    "explanation": "التظليل يتركز في جنوب آسيا بشبه القارة الهندية.",
+    "correctAnswer": "حشائش الإستبس المعتدلة",
+    "explanation": "التظليل يمتد في وسط آسيا من البحر الأسود حتى منغوليا وشمال شرق الصين.",
     "difficulty": "سهل",
     "pageCrop": {
       "pageNumber": 43,
@@ -5950,8 +5951,10 @@ export const QUESTIONS_DATABASE: Question[] = [
       "height": 22
     },
     "acceptableAnswers": [
-      "السافانا",
-      "الحشائش الحارة"
+      "حشائش الإستبس المعتدلة",
+      "الإستبس",
+      "الاستبس",
+      "الحشائش المعتدلة"
     ]
   },
   {
@@ -6035,8 +6038,8 @@ export const QUESTIONS_DATABASE: Question[] = [
     "skillCategory": "النظم البيئية والمناخ",
     "questionType": "map_analysis",
     "prompt": "التقييم الأسبوعي (نموذج ج): لاحظ خريطة قارتي آسيا وأوروبا ثم أجب: يشير الجزء المظلل على الخريطة إلى نظام حشائش: .................",
-    "correctAnswer": "الحشائش الباردة (التندرا)",
-    "explanation": "التظليل يوضح الشريط الساحلي القطبي بأقصى شمال آسيا وأوروبا.",
+    "correctAnswer": "الحشائش الحارة (السافانا)",
+    "explanation": "التظليل في الهند بجنوب آسيا، وهو نطاق السافانا الآسيوية.",
     "difficulty": "سهل",
     "pageCrop": {
       "pageNumber": 44,
@@ -6044,8 +6047,9 @@ export const QUESTIONS_DATABASE: Question[] = [
       "height": 22
     },
     "acceptableAnswers": [
-      "التندرا",
-      "الحشائش الباردة"
+      "الحشائش الحارة",
+      "السافانا",
+      "الحشائش الحارة (السافانا)"
     ]
   },
   {
@@ -7118,7 +7122,7 @@ export const QUESTIONS_DATABASE: Question[] = [
     "difficulty": "سهل",
     "pageCrop": {
       "pageNumber": 52,
-      "top": 50,
+      "top": 46,
       "height": 18
     },
     "acceptableAnswers": [
@@ -7207,8 +7211,8 @@ export const QUESTIONS_DATABASE: Question[] = [
     "skillCategory": "النظم البيئية والمناخ",
     "questionType": "map_analysis",
     "prompt": "التدريب الشهري: السؤال الأول: لاحظ الخريطة الصماء لقارتي آسيا وأوروبا ثم أجب: 1- نظام غابات يشير له رقم (1): .................",
-    "correctAnswer": "نظام الغابات الصنوبرية (المخروطية)",
-    "explanation": "تمتد في النطاق الشمالي البارد لأوراسيا.",
+    "correctAnswer": "نظام الغابات المدارية المطيرة",
+    "explanation": "رقم (1) على جزر إندونيسيا والملايو قرب خط الاستواء.",
     "difficulty": "سهل",
     "pageCrop": {
       "pageNumber": 53,
@@ -7216,9 +7220,9 @@ export const QUESTIONS_DATABASE: Question[] = [
       "height": 22
     },
     "acceptableAnswers": [
-      "الغابات الصنوبرية",
-      "المخروطية",
-      "التايجا"
+      "الغابات المدارية المطيرة",
+      "المدارية المطيرة",
+      "الاستوائية"
     ]
   },
   {
@@ -7234,8 +7238,8 @@ export const QUESTIONS_DATABASE: Question[] = [
     "skillCategory": "النظم البيئية والمناخ",
     "questionType": "map_analysis",
     "prompt": "السؤال الأول: لاحظ الخريطة: 2- نظام حشائش يشير له رقم (2): .................",
-    "correctAnswer": "حشائش الإستبس المعتدلة",
-    "explanation": "تمتد في النطاق السهلي الأوسط المعتدل.",
+    "correctAnswer": "الحشائش الباردة (التندرا)",
+    "explanation": "رقم (2) في أقصى شمال آسيا داخل الدائرة القطبية الشمالية.",
     "difficulty": "سهل",
     "pageCrop": {
       "pageNumber": 53,
@@ -7243,8 +7247,9 @@ export const QUESTIONS_DATABASE: Question[] = [
       "height": 22
     },
     "acceptableAnswers": [
-      "الإستبس",
-      "حشائش الإستبس"
+      "الحشائش الباردة",
+      "التندرا",
+      "الحشائش الباردة (التندرا)"
     ]
   },
   {
@@ -7260,8 +7265,8 @@ export const QUESTIONS_DATABASE: Question[] = [
     "skillCategory": "النظم البيئية والمناخ",
     "questionType": "map_analysis",
     "prompt": "السؤال الأول: لاحظ الخريطة: 3- أحد النظم البيئية المائية المالحة يشير له رقم (3): .................",
-    "correctAnswer": "البحر المتوسط (أو بحر قزوين / المحيط الهندي)",
-    "explanation": "مسطح مائي مالح رئيسي.",
+    "correctAnswer": "بحر العرب (المحيط الهندي)",
+    "explanation": "رقم (3) في البحر الواقع بين شبه الجزيرة العربية وشبه الجزيرة الهندية.",
     "difficulty": "سهل",
     "pageCrop": {
       "pageNumber": 53,
