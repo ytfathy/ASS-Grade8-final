@@ -1,14 +1,18 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { AnswerEvaluationResult, Question, ExamConfig, ExamResult } from '../types/assessment';
 import { QuestionCard } from './QuestionCard';
 import { soundEffects } from '../utils/soundEffects';
+import { SavedExam, saveExam, clearSavedExam } from '../utils/examSession';
 import confetti from 'canvas-confetti';
 
 interface ActiveExamProps {
   config: ExamConfig;
   questions: Question[];
   onFinishExam: (result: ExamResult) => void;
+  /** Leaves the exam; progress is already saved on the device so it can be resumed. */
   onCancelExam: () => void;
+  /** A previously saved exam to continue from. */
+  resume?: SavedExam | null;
 }
 
 export const ActiveExam: React.FC<ActiveExamProps> = ({
@@ -16,15 +20,52 @@ export const ActiveExam: React.FC<ActiveExamProps> = ({
   questions,
   onFinishExam,
   onCancelExam,
+  resume,
 }) => {
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [sessionId] = useState(() => resume?.id ?? `exam_${Date.now()}`);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(resume?.currentQuestionIndex ?? 0);
   const [answers, setAnswers] = useState<
     Record<string, { studentAnswer: string; isCorrect: boolean; evaluation?: AnswerEvaluationResult }>
-  >({});
-  const [timeRemainingSeconds, setTimeRemainingSeconds] = useState<number>(config.durationMinutes * 60);
+  >(resume?.answers ?? {});
+  const [timeRemainingSeconds, setTimeRemainingSeconds] = useState<number>(
+    resume?.timeRemainingSeconds ?? config.durationMinutes * 60
+  );
   const [isFinished, setIsFinished] = useState<boolean>(false);
 
-  // Timer countdown
+  // Latest exam state for the save-on-exit and the timer callback (both outlive a single render).
+  const snapshot = useRef<SavedExam>(null as unknown as SavedExam);
+  snapshot.current = {
+    id: sessionId,
+    config,
+    questions,
+    answers,
+    currentQuestionIndex,
+    timeRemainingSeconds,
+    savedAt: Date.now(),
+  };
+  const finishedRef = useRef(false);
+
+  // Save on every answer / question change, so closing the tab never loses progress.
+  useEffect(() => {
+    if (!finishedRef.current) saveExam(snapshot.current);
+  }, [answers, currentQuestionIndex]);
+
+  // Save the remaining time every 10 s, when the tab is hidden/closed, and when leaving the exam screen.
+  useEffect(() => {
+    const save = () => { if (!finishedRef.current) saveExam(snapshot.current); };
+    const every10s = setInterval(save, 10000);
+    window.addEventListener('pagehide', save);
+    document.addEventListener('visibilitychange', save);
+    return () => {
+      clearInterval(every10s);
+      window.removeEventListener('pagehide', save);
+      document.removeEventListener('visibilitychange', save);
+      save();
+    };
+  }, []);
+
+  // Timer countdown. Calls the latest handleFinish via ref: the old closure submitted the exam with empty answers.
+  const finishRef = useRef<() => void>(() => {});
   useEffect(() => {
     if (config.durationMinutes === 0 || isFinished) return;
 
@@ -32,7 +73,7 @@ export const ActiveExam: React.FC<ActiveExamProps> = ({
       setTimeRemainingSeconds(prev => {
         if (prev <= 1) {
           clearInterval(timer);
-          handleFinish();
+          setTimeout(() => finishRef.current(), 0);
           return 0;
         }
         return prev - 1;
@@ -55,6 +96,9 @@ export const ActiveExam: React.FC<ActiveExamProps> = ({
   };
 
   const handleFinish = () => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    clearSavedExam();
     setIsFinished(true);
 
     let weightedCredit = 0;
@@ -118,6 +162,7 @@ export const ActiveExam: React.FC<ActiveExamProps> = ({
 
     onFinishExam(result);
   };
+  finishRef.current = handleFinish;
 
   const currentQ = questions[currentQuestionIndex];
   const answeredCount = Object.keys(answers).length;
@@ -154,9 +199,10 @@ export const ActiveExam: React.FC<ActiveExamProps> = ({
 
           <button
             onClick={onCancelExam}
-            className="text-xs font-bold text-slate-500 hover:text-rose-600 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-rose-50 transition-colors"
+            title="يُحفظ تقدمك على هذا الجهاز ويمكنك استكمال الاختبار لاحقاً من حيث توقفت"
+            className="text-xs font-bold text-slate-600 hover:text-blue-700 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-blue-50 transition-colors cursor-pointer"
           >
-            خروج من الاختبار
+            💾 حفظ والخروج
           </button>
         </div>
       </div>
@@ -209,6 +255,7 @@ export const ActiveExam: React.FC<ActiveExamProps> = ({
           totalQuestions={questions.length}
           mode={config.mode}
           onAnswerSubmit={handleAnswerSubmit}
+          savedAnswer={answers[currentQ.id]}
         />
       )}
 

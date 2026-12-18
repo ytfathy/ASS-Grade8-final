@@ -19,6 +19,8 @@ interface QuestionCardProps {
   ) => void;
   showLearningAids?: boolean;
   onOpenInfographic?: (lessonId: string) => void;
+  /** An answer already given to this question (e.g. a resumed exam), shown instead of a blank card. */
+  savedAnswer?: { studentAnswer: string; isCorrect: boolean; evaluation?: AnswerEvaluationResult };
 }
 
 export const QuestionCard: React.FC<QuestionCardProps> = ({
@@ -29,11 +31,15 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   onAnswerSubmit,
   showLearningAids = true,
   onOpenInfographic,
+  savedAnswer,
 }) => {
-  const [selectedOption, setSelectedOption] = useState<string>('');
-  const [textInput, setTextInput] = useState<string>('');
-  const [submitted, setSubmitted] = useState<boolean>(mode === 'revision');
-  const [isCorrect, setIsCorrect] = useState<boolean | null>(mode === 'revision' ? true : null);
+  const savedIsOption = Boolean(savedAnswer && question.options && question.options.length > 0);
+  const [selectedOption, setSelectedOption] = useState<string>(savedIsOption ? savedAnswer!.studentAnswer : '');
+  const [textInput, setTextInput] = useState<string>(savedAnswer && !savedIsOption ? savedAnswer.studentAnswer : '');
+  const [submitted, setSubmitted] = useState<boolean>(mode === 'revision' || Boolean(savedAnswer));
+  const [isCorrect, setIsCorrect] = useState<boolean | null>(
+    mode === 'revision' ? true : savedAnswer ? savedAnswer.isCorrect : null
+  );
   const [evaluation, setEvaluation] = useState<AnswerEvaluationResult | null>(
     mode === 'revision'
       ? {
@@ -47,7 +53,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           canRetryToImprove: false,
           evaluatedBy: 'objective_match',
         }
-      : null
+      : savedAnswer?.evaluation ?? null
   );
   const [isEvaluating, setIsEvaluating] = useState<boolean>(false);
   const [evaluationError, setEvaluationError] = useState<string | null>(null);

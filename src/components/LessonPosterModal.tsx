@@ -11,7 +11,8 @@ import {
   ChevronLeft,
   Sparkles,
   BookOpen,
-  Home
+  Home,
+  Presentation
 } from 'lucide-react';
 import { 
   LESSON_POSTERS_LIST, 
@@ -222,6 +223,18 @@ export const LessonPosterModal: React.FC<LessonPosterModalProps> = ({
 
           {/* Mobile top-right: Home, Download & Close */}
           <div className="flex items-center gap-1.5 sm:hidden shrink-0">
+            {currentPoster.whiteboardSrc && (
+              <a
+                href={currentPoster.whiteboardSrc}
+                target="_blank"
+                rel="noopener"
+                className="flex items-center gap-1 px-2.5 py-2 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black rounded-xl text-[11px] transition-all shadow-md"
+                title="سبورة الشرح المتحركة"
+              >
+                <Presentation className="w-3.5 h-3.5" />
+                <span>السبورة</span>
+              </a>
+            )}
             {onGoHome && (
               <button
                 type="button"
@@ -351,6 +364,20 @@ export const LessonPosterModal: React.FC<LessonPosterModalProps> = ({
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
+
+          {/* Whiteboard lesson */}
+          {currentPoster.whiteboardSrc && (
+            <a
+              href={currentPoster.whiteboardSrc}
+              target="_blank"
+              rel="noopener"
+              className="flex items-center gap-1.5 px-3 py-2 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black rounded-xl text-xs transition-all shadow-md"
+              title="افتح سبورة الشرح المتحركة لهذا الدرس"
+            >
+              <Presentation className="w-4 h-4" />
+              <span>سبورة الشرح</span>
+            </a>
+          )}
 
           {/* Download */}
           <button

@@ -7,6 +7,7 @@ import React, { useState, useEffect } from 'react';
 import { UNITS_DATA } from './data/curriculumUnits';
 import { QUESTIONS_DATABASE } from './data/questionsData';
 import { QUESTION_BANK } from './data/questionBank';
+import { SavedExam, loadSavedExam, clearSavedExam } from './utils/examSession';
 import { AnswerEvaluationResult, ExamConfig, ExamResult, StudentProgress } from './types/assessment';
 import { soundEffects } from './utils/soundEffects';
 import { Navbar } from './components/Navbar';
@@ -85,6 +86,13 @@ export default function App() {
   const [lastExamResult, setLastExamResult] = useState<ExamResult | null>(null);
   const [pendingExitTab, setPendingExitTab] = useState<string | null>(null);
   const [lastExamFromBank, setLastExamFromBank] = useState<boolean>(false);
+  const [savedExam, setSavedExam] = useState<SavedExam | null>(() => loadSavedExam());
+  const [resumeExam, setResumeExam] = useState<SavedExam | null>(null);
+  const [confirmDiscardExam, setConfirmDiscardExam] = useState(false);
+  // ActiveExam saves on unmount; re-read once the exam screen closes so the resume bar shows the latest progress.
+  useEffect(() => {
+    if (!activeExamConfig) setSavedExam(loadSavedExam());
+  }, [activeExamConfig]);
   const [textbookModalOpen, setTextbookModalOpen] = useState<boolean>(false);
   const [selectedLessonForInfographic, setSelectedLessonForInfographic] = useState<string>('u1_l1');
   const [zakerLiMode, setZakerLiMode] = useState<'infographic' | 'poster'>('infographic');
@@ -223,9 +231,26 @@ export default function App() {
     }
 
     const selectedPool = pool.slice(0, config.questionCount);
+    setResumeExam(null);
     setActiveExamConfig(config);
     setActiveExamQuestions(selectedPool);
     setLastExamResult(null);
+  };
+
+  // Continue the exam saved on this device, from the same question, answers and remaining time.
+  const handleResumeExam = () => {
+    const saved = loadSavedExam();
+    if (!saved) {
+      setSavedExam(null);
+      return;
+    }
+    setLastExamFromBank(Boolean(saved.config.fromQuestionBank));
+    setResumeExam(saved);
+    setActiveExamConfig(saved.config);
+    setActiveExamQuestions(saved.questions);
+    setLastExamResult(null);
+    setActiveTab('generator');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleFinishExam = (result: ExamResult) => {
@@ -315,7 +340,8 @@ export default function App() {
       {pendingExitTab && (
         <div className="fixed inset-0 z-50 bg-slate-950/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="exit-exam-title">
           <div className="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center">
-            <p id="exit-exam-title" className="font-black text-slate-900 mb-5">أنت الآن داخل جلسة اختبار، هل تريد الخروج وفقدان التقدم الحالي؟</p>
+            <p id="exit-exam-title" className="font-black text-slate-900 mb-1">هل تريد الخروج من الاختبار الآن؟</p>
+            <p className="text-sm font-bold text-slate-500 mb-5">سيتم حفظ تقدمك على هذا الجهاز، ويمكنك استكمال الاختبار لاحقاً من حيث توقفت.</p>
             <div className="flex gap-3">
               <button
                 autoFocus
@@ -331,9 +357,9 @@ export default function App() {
                   setActiveExamConfig(null);
                   navigateToTab(tab);
                 }}
-                className="flex-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-black py-2.5 rounded-xl cursor-pointer"
+                className="flex-1 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 font-black py-2.5 rounded-xl cursor-pointer"
               >
-                خروج
+                💾 حفظ والخروج
               </button>
             </div>
           </div>
@@ -361,6 +387,41 @@ export default function App() {
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         
+        {/* Unfinished exam saved on this device */}
+        {!activeExamConfig && savedExam && (
+          <div className="max-w-4xl mx-auto mb-6 bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3 shadow-sm" role="status">
+            <div className="flex-1 min-w-0">
+              <p className="font-black text-amber-950 text-sm sm:text-base">📝 لديك اختبار لم يكتمل: {savedExam.config.title}</p>
+              <p className="text-xs sm:text-sm font-bold text-amber-800">
+                أجبت عن {Object.keys(savedExam.answers).length} من {savedExam.questions.length} سؤال — يمكنك الاستكمال من حيث توقفت.
+              </p>
+            </div>
+            <div className="flex gap-2 shrink-0">
+              <button
+                onClick={handleResumeExam}
+                className="flex-1 sm:flex-none bg-blue-700 hover:bg-blue-800 text-white font-black text-sm px-4 py-2.5 rounded-xl cursor-pointer active:scale-95"
+              >
+                ▶️ استكمال الاختبار
+              </button>
+              <button
+                onClick={() => {
+                  if (confirmDiscardExam) {
+                    clearSavedExam();
+                    setSavedExam(null);
+                    setConfirmDiscardExam(false);
+                  } else {
+                    setConfirmDiscardExam(true);
+                  }
+                }}
+                onBlur={() => setConfirmDiscardExam(false)}
+                className="flex-1 sm:flex-none bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-bold text-sm px-4 py-2.5 rounded-xl cursor-pointer"
+              >
+                {confirmDiscardExam ? 'اضغط مرة أخرى للحذف' : '🗑️ حذف'}
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* If an exam is currently being taken */}
         {activeExamConfig ? (
           <ActiveExam
@@ -368,6 +429,7 @@ export default function App() {
             questions={activeExamQuestions}
             onFinishExam={handleFinishExam}
             onCancelExam={() => setActiveExamConfig(null)}
+            resume={resumeExam}
           />
         ) : lastExamResult && activeTab === 'generator' ? (
           <ExamResultView

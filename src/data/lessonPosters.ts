@@ -7,6 +7,7 @@ export interface LessonPoster {
   description: string;
   imageSrc: string;
   pageRange: string;
+  whiteboardSrc?: string;
 }
 
 export const LESSON_POSTERS: Record<string, LessonPoster> = {
@@ -79,6 +80,7 @@ export const LESSON_POSTERS: Record<string, LessonPoster> = {
     description: 'توزيع الغابات وخصائصها النباتية والحيوانية، الأهمية البيئية والاقتصادية للغابات، وجهود الحفاظ على الغطاء الشجري.',
     imageSrc: '/assets/aistudio/___________________________________11bc0896.png',
     pageRange: '72 - 81',
+    whiteboardSrc: '/whiteboards/u3_l1-l2.html',
   },
   u3_l2: {
     lessonId: 'u3_l2',
@@ -89,6 +91,7 @@ export const LESSON_POSTERS: Record<string, LessonPoster> = {
     description: 'الاستبس ومراعي الماشية والأغنام، الصحراء الحارة في شبه الجزيرة، وصحراء جوبي وصحاري التندرا الجليدية، والتكيف الحيوي.',
     imageSrc: '/assets/aistudio/___________________________________________871a17a6.png',
     pageRange: '82 - 91',
+    whiteboardSrc: '/whiteboards/u3_l1-l2.html#l2',
   },
   u3_l3: {
     lessonId: 'u3_l3',
