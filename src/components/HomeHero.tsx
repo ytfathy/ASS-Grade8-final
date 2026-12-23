@@ -42,6 +42,22 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
             {/* Quick Action CTAs */}
             <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-3.5 pt-3 sm:pt-4">
               <button
+                onClick={() => onStartMode('exam_night')}
+                className="w-full sm:w-auto justify-center bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-white font-black px-5 py-3 sm:px-6 sm:py-3.5 rounded-2xl shadow-lg shadow-rose-500/30 transition-all flex items-center gap-2 cursor-pointer active:scale-95 ring-2 ring-rose-300/50"
+              >
+                <span>🌙</span>
+                <span>مراجعة ليلة الامتحان</span>
+              </button>
+
+              <button
+                onClick={() => onStartMode('common_questions')}
+                className="w-full sm:w-auto justify-center bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-400 hover:to-red-400 text-white font-black px-5 py-3 sm:px-6 sm:py-3.5 rounded-2xl shadow-lg shadow-orange-500/30 transition-all flex items-center gap-2 cursor-pointer active:scale-95 ring-2 ring-orange-300/50"
+              >
+                <span>🔥</span>
+                <span>الأسئلة الشائعة</span>
+              </button>
+
+              <button
                 onClick={() => onStartMode('november_review')}
                 className="w-full sm:w-auto justify-center bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black px-5 py-3 sm:px-6 sm:py-3.5 rounded-2xl shadow-lg shadow-emerald-500/30 transition-all flex items-center gap-2 cursor-pointer active:scale-95 ring-2 ring-emerald-300/50"
               >

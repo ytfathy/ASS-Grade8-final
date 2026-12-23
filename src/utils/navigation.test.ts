@@ -27,6 +27,8 @@ test('isValidTabId returns true for valid tabs and false for unknown', () => {
   assert.equal(isValidTabId('generator'), true);
   assert.equal(isValidTabId('zaker_li'), true);
   assert.equal(isValidTabId('admin_infographics'), true);
+  assert.equal(isValidTabId('exam_night'), true);
+  assert.equal(isValidTabId('common_questions'), true);
   assert.equal(isValidTabId('unknown_random_tab'), false);
 });
 

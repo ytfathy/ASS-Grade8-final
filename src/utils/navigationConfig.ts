@@ -70,7 +70,7 @@ export function getNavItemById(id: string): NavItem | undefined {
 }
 
 export function isValidTabId(id: string): boolean {
-  return MAIN_NAV_ITEMS.some(item => item.id === id) || id === 'admin_infographics' || id === 'november_review';
+  return MAIN_NAV_ITEMS.some(item => item.id === id) || id === 'admin_infographics' || id === 'november_review' || id === 'exam_night' || id === 'common_questions';
 }
 
 export interface TabDestination {

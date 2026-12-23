@@ -126,9 +126,6 @@
         <h1>الإعلان الترويجي الرسمي للمنصة (1080p HD)</h1>
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href="/commercial/international_education_egypt_commercial.mp4" download="international_education_egypt_commercial.mp4">
-          تحميل الفيديو MP4 (جودة عالية 1080p)
-        </a>
         <a class="btn btn-secondary" href="/">
           العودة للمنصة التعليمية
         </a>
@@ -139,12 +136,14 @@
       <video
         id="commercial-video"
         controls
+        controlslist="nodownload"
+        oncontextmenu="return false"
         playsinline
         preload="auto"
         poster="/commercial/poster.jpg"
       >
         <source src="/commercial/international_education_egypt_commercial.mp4" type="video/mp4" />
-        متصفحك لا يدعم تشغيل فيديو MP4 مباشرة. يمكنك استخدام زر التحميل بالأعلى.
+        متصفحك لا يدعم تشغيل فيديو MP4 مباشرة.
       </video>
     </div>
 

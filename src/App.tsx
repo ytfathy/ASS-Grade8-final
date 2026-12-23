@@ -14,6 +14,8 @@ import { Navbar } from './components/Navbar';
 import { HomeHero } from './components/HomeHero';
 import { WeeklyAssessmentsView } from './components/WeeklyAssessmentsView';
 import { NovemberReviewView } from './components/NovemberReviewView';
+import { ExamNightView } from './components/ExamNightView';
+import { CommonQuestionsView } from './components/CommonQuestionsView';
 import { SkillPracticeView } from './components/SkillPracticeView';
 import { SmartExamGenerator } from './components/SmartExamGenerator';
 import { ActiveExam } from './components/ActiveExam';
@@ -488,6 +490,10 @@ export default function App() {
                 onOpenInfographic={handleOpenLessonInfographic}
               />
             )}
+
+            {activeTab === 'exam_night' && <ExamNightView />}
+
+            {activeTab === 'common_questions' && <CommonQuestionsView />}
 
             {activeTab === 'question_bank' && (
               <WeeklyAssessmentsView

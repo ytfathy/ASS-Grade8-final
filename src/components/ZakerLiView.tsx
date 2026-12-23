@@ -185,11 +185,6 @@ export const ZakerLiView: React.FC<ZakerLiViewProps> = ({
     }
   };
 
-  // Print / Download handler
-  const handlePrint = () => {
-    window.print();
-  };
-
   // Return to Home Page safely (exiting fullscreen & stopping audio)
   const handleGoHome = () => {
     stopSpeech();
@@ -307,15 +302,6 @@ export const ZakerLiView: React.FC<ZakerLiViewProps> = ({
             >
               <span className="text-base">{isSpeaking ? '⏹️' : '🔊'}</span>
               <span>{isSpeaking ? 'إيقاف الصوت' : 'استمع للشرح'}</span>
-            </button>
-
-            <button
-              onClick={handlePrint}
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-md rounded-2xl text-xs font-bold transition-all cursor-pointer"
-              title="طباعة أو حفظ الإنفوجرافيك كملف PDF للمذاكرة"
-            >
-              <span>🖨️</span>
-              <span>طباعة / PDF</span>
             </button>
 
             <button
@@ -477,14 +463,6 @@ export const ZakerLiView: React.FC<ZakerLiViewProps> = ({
                   <span>⛶</span>
                   <span>عرض بملء الشاشة مع التكبير الفائق</span>
                 </button>
-                <a
-                  href={currentPoster.imageSrc}
-                  download={`${currentPoster.posterTitle}.png`}
-                  className="flex items-center gap-1.5 px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl text-xs transition-all cursor-pointer"
-                >
-                  <span>📥</span>
-                  <span>تحميل الملصق</span>
-                </a>
                 {onGoHome && (
                   <button
                     type="button"
@@ -518,12 +496,8 @@ export const ZakerLiView: React.FC<ZakerLiViewProps> = ({
             </div>
 
             {currentPoster.extraImages?.map((src, i) => (
-              <a
+              <div
                 key={src}
-                href={src}
-                target="_blank"
-                rel="noopener"
-                title="فتح الصورة بالحجم الكامل"
                 className="block mt-4 rounded-2xl overflow-hidden border-2 border-slate-200/90 shadow-xl bg-slate-900"
               >
                 <img
@@ -532,7 +506,7 @@ export const ZakerLiView: React.FC<ZakerLiViewProps> = ({
                   loading="lazy"
                   className="w-full h-auto object-contain max-h-[75vh] mx-auto"
                 />
-              </a>
+              </div>
             ))}
           </div>
         </div>

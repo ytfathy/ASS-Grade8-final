@@ -166,3 +166,14 @@ test('missing settings fail closed', async () => {
   process.env.PROGRAM_CODE = '';
   try { assert.equal((await get('/')).status, 500); } finally { process.env.PROGRAM_CODE = keep; }
 });
+
+test('a subscriber sees pictures and videos in the program but cannot open the file itself', async () => {
+  const as = (path, dest) => mw(new Request('https://ass-grade8-final.vercel.app' + path, { headers: { cookie: cookieFor(USERS.paid), ...(dest && { 'sec-fetch-dest': dest }) } }));
+  for (const p of ['/assets/videos/exam-night.mp4', '/assets/aistudio/a.png', '/assets/pages/page_1.jpg', '/assets/aistudio/b.PDF']) {
+    const r = await as(p, 'document');
+    assert.equal(r.status, 302, p);
+    assert.equal(r.headers.get('location'), 'https://ass-grade8-final.vercel.app/', p);
+  }
+  for (const [p, d] of [['/assets/videos/exam-night.mp4', 'video'], ['/assets/aistudio/a.png', 'image'], ['/assets/aistudio/a.png'], ['/', 'document'], ['/whiteboards/u3_l1-l2.html', 'document']])
+    assert.equal((await as(p, d)).headers.get('x-middleware-next'), '1', p);
+});

@@ -24,6 +24,11 @@ const fetchWithTimeout = (input, init = {}) => {
 export const matchesLicense = (rows, email, code) =>
   !!email && (rows || []).some(r => norm(r.email) === norm(email) && norm(r.program_code) === norm(code));
 
+// Pictures and videos are for showing inside the program only: opening the file itself in a tab (or a download manager's embed) is refused.
+// Browsers without Sec-Fetch-Dest (iOS before 16.4) are let through, otherwise the program would lose its pictures there.
+const MEDIA = /\.(png|jpe?g|webp|gif|mp4|webm|pdf)$/i;
+export const opensMediaFile = (path, dest) => MEDIA.test(path) && ['document', 'iframe', 'frame', 'embed', 'object'].includes(dest);
+
 export default async function middleware(request) {
   const url = new URL(request.url), path = url.pathname;
   const out = new Headers();
@@ -83,6 +88,7 @@ export default async function middleware(request) {
     if (!matchesLicense(rows, email, CODE)) return html(403, notSubscribedPage(email, CODE), out);
     approved.set(key, Date.now() + APPROVED_TTL_MS);
   }
+  if (opensMediaFile(path, request.headers.get('sec-fetch-dest'))) return redirect(url, '/', out);
   // Let the browser keep program files and re-check them cheaply (304) instead of re-downloading everything each visit.
   // `private` keeps shared caches out; when auth cookies were just set, Supabase's own no-store headers are already in `out`.
   if (!out.has('Cache-Control')) out.set('Cache-Control', 'private, no-cache');

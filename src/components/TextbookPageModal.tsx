@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, ZoomIn, ZoomOut, RotateCcw, ChevronRight, ChevronLeft, BookOpen, Download } from 'lucide-react';
+import { X, ZoomIn, ZoomOut, RotateCcw, ChevronRight, ChevronLeft, BookOpen } from 'lucide-react';
 
 interface TextbookPageModalProps {
   initialPage: number;
@@ -97,17 +97,6 @@ export const TextbookPageModal: React.FC<TextbookPageModalProps> = ({
                 {Math.round(zoomLevel * 100)}%
               </span>
             </div>
-
-            <a
-              href={`/assets/pages/page_${currentPage}.jpg`}
-              download={`كتاب_التقييمات_صفحة_${currentPage}.jpg`}
-              target="_blank"
-              rel="noreferrer"
-              title="تحميل الصورة بدقة كاملة"
-              className="p-2 hover:bg-white/20 rounded-xl text-blue-200 hover:text-white transition-colors"
-            >
-              <Download className="w-4 h-4" />
-            </a>
 
             <button
               type="button"

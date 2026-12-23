@@ -6,7 +6,6 @@ import {
   RotateCcw, 
   Maximize2, 
   Minimize2, 
-  Download, 
   ChevronRight, 
   ChevronLeft,
   Sparkles,
@@ -174,15 +173,6 @@ export const LessonPosterModal: React.FC<LessonPosterModalProps> = ({
     setIsDragging(false);
   };
 
-  const handleDownload = () => {
-    const link = document.createElement('a');
-    link.href = currentPoster.imageSrc;
-    link.download = `${currentPoster.posterTitle}.png`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
   const handleGoHome = () => {
     if (document.fullscreenElement) {
       document.exitFullscreen().catch(() => {});
@@ -221,7 +211,7 @@ export const LessonPosterModal: React.FC<LessonPosterModalProps> = ({
             </div>
           </div>
 
-          {/* Mobile top-right: Home, Download & Close */}
+          {/* Mobile top-right: Home & Close */}
           <div className="flex items-center gap-1.5 sm:hidden shrink-0">
             {currentPoster.whiteboardSrc && (
               <a
@@ -246,14 +236,6 @@ export const LessonPosterModal: React.FC<LessonPosterModalProps> = ({
                 <span>الرئيسية</span>
               </button>
             )}
-            <button
-              type="button"
-              onClick={handleDownload}
-              className="p-2 bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 rounded-xl transition-all shadow-md cursor-pointer"
-              title="تحميل الصورة"
-            >
-              <Download className="w-4 h-4" />
-            </button>
             <button
               type="button"
               onClick={onClose}
@@ -326,7 +308,7 @@ export const LessonPosterModal: React.FC<LessonPosterModalProps> = ({
           </div>
         </div>
 
-        {/* Desktop Right Controls: Zoom + Fullscreen + Download + Close */}
+        {/* Desktop Right Controls: Zoom + Fullscreen + Close */}
         <div className="hidden sm:flex items-center gap-2 shrink-0 sm:order-2 xl:order-3">
           {/* Zoom controls */}
           <div className="flex items-center bg-white/10 rounded-xl p-1 border border-white/10">
@@ -378,17 +360,6 @@ export const LessonPosterModal: React.FC<LessonPosterModalProps> = ({
               <span>سبورة الشرح</span>
             </a>
           )}
-
-          {/* Download */}
-          <button
-            type="button"
-            onClick={handleDownload}
-            className="flex items-center gap-1.5 px-3 py-2 bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-black rounded-xl text-xs transition-all shadow-md cursor-pointer"
-            title="تحميل ملصق الدرس بجودة فائقة"
-          >
-            <Download className="w-4 h-4" />
-            <span>تحميل الصورة</span>
-          </button>
 
           {/* Return to Home */}
           {onGoHome && (

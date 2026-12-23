@@ -192,3 +192,17 @@ select option {
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+/* No saving of lesson pictures and videos: no long-press menu on iPhone/iPad, nothing on paper or in a printed PDF. */
+img,
+video {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+@media print {
+  img,
+  video,
+  main {
+    display: none !important;
+  }
+}
