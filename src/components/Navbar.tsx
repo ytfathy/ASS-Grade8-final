@@ -4,7 +4,6 @@ import {
   ChevronLeft, 
   Maximize2, 
   Minimize2, 
-  BookOpen, 
   Sparkles, 
   Settings,
   Volume2,
@@ -20,7 +19,6 @@ interface NavbarProps {
   points: number;
   studentName: string;
   onOpenProfile: () => void;
-  onOpenTextbook?: () => void;
   onOpenAdmin?: () => void;
   onOpenPosters?: () => void;
   fontSize?: 'normal' | 'large' | 'xlarge';
@@ -33,7 +31,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   points,
   studentName,
   onOpenProfile,
-  onOpenTextbook,
   onOpenAdmin,
   onOpenPosters,
   fontSize = 'normal',
@@ -302,20 +299,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>🖼️</span>
               <span className="hidden xl:inline">الدرس في صورة</span>
             </button>
-
-            {/* Textbook button */}
-            {onOpenTextbook && (
-              <button
-                type="button"
-                onClick={onOpenTextbook}
-                className="hidden sm:flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200/90 rounded-2xl text-xs font-bold transition-all shadow-2xs cursor-pointer active:scale-95 shrink-0"
-                title="تصفح جميع صفحات كتاب التقييمات الـ 68 بدقة عالية"
-              >
-                <BookOpen className="w-3.5 h-3.5 text-blue-700" />
-                <span className="hidden xl:inline">الكتاب (68 ص)</span>
-                <span className="sr-only xl:hidden">الكتاب</span>
-              </button>
-            )}
 
             {/* Admin Dashboard */}
             {onOpenAdmin && (

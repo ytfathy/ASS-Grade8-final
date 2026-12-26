@@ -34,11 +34,6 @@ export interface Question {
   subPrompt?: string;
   passage?: string;
   imageUrl?: string;
-  pageCrop?: {
-    pageNumber: number;
-    top: number; // percentage from top (0-100)
-    height: number; // percentage height (0-100)
-  };
   mapFeatures?: { number: number; label: string; answer: string }[];
   options?: string[]; // For MCQ
   correctAnswer: string;

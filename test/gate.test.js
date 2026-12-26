@@ -169,7 +169,7 @@ test('missing settings fail closed', async () => {
 
 test('a subscriber sees pictures and videos in the program but cannot open the file itself', async () => {
   const as = (path, dest) => mw(new Request('https://ass-grade8-final.vercel.app' + path, { headers: { cookie: cookieFor(USERS.paid), ...(dest && { 'sec-fetch-dest': dest }) } }));
-  for (const p of ['/assets/videos/exam-night.mp4', '/assets/aistudio/a.png', '/assets/pages/page_1.jpg', '/assets/aistudio/b.PDF']) {
+  for (const p of ['/assets/videos/exam-night.mp4', '/assets/aistudio/a.png', '/assets/figures/p2a.jpg', '/assets/aistudio/b.PDF']) {
     const r = await as(p, 'document');
     assert.equal(r.status, 302, p);
     assert.equal(r.headers.get('location'), 'https://ass-grade8-final.vercel.app/', p);

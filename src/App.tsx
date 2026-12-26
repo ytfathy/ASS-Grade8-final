@@ -22,7 +22,6 @@ import { ActiveExam } from './components/ActiveExam';
 import { ExamResultView } from './components/ExamResultView';
 import { StudentDashboard } from './components/StudentDashboard';
 import { SolutionGuide } from './components/SolutionGuide';
-import { TextbookPageModal } from './components/TextbookPageModal';
 import { ZakerLiView } from './components/ZakerLiView';
 import { AdminDashboard } from './components/AdminDashboard';
 import { calculatePoints } from './utils/arabicValidation';
@@ -95,7 +94,6 @@ export default function App() {
   useEffect(() => {
     if (!activeExamConfig) setSavedExam(loadSavedExam());
   }, [activeExamConfig]);
-  const [textbookModalOpen, setTextbookModalOpen] = useState<boolean>(false);
   const [selectedLessonForInfographic, setSelectedLessonForInfographic] = useState<string>('u1_l1');
   const [zakerLiMode, setZakerLiMode] = useState<'infographic' | 'poster'>('infographic');
   const [modeRequestNonce, setModeRequestNonce] = useState<number>(0);
@@ -325,7 +323,6 @@ export default function App() {
         points={progress.points}
         studentName={progress.studentName}
         onOpenProfile={() => navigateToTab('progress')}
-        onOpenTextbook={() => setTextbookModalOpen(true)}
         onOpenAdmin={() => navigateToTab('admin_infographics')}
         onOpenPosters={() => {
           if (activeExamConfig) {
@@ -367,13 +364,6 @@ export default function App() {
           </div>
         </div>
       )}
-
-      {/* Global Textbook Page Lightbox Modal */}
-      <TextbookPageModal
-        initialPage={1}
-        isOpen={textbookModalOpen}
-        onClose={() => setTextbookModalOpen(false)}
-      />
 
       {/* Level / Achievement Celebration Toast */}
       {levelUpNotice && (
@@ -456,7 +446,6 @@ export default function App() {
                 selectedLessonId={selectedLessonForInfographic}
                 onSelectLesson={(lessonId) => setSelectedLessonForInfographic(lessonId)}
                 onAnswerSubmit={handleAnswerSubmit}
-                onOpenTextbookPage={(_page) => setTextbookModalOpen(true)}
                 onOpenAdminDashboard={() => navigateToTab('admin_infographics')}
                 onGoHome={() => navigateToTab('home')}
                 initialMode={zakerLiMode}

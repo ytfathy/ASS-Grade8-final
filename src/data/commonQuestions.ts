@@ -3,7 +3,7 @@ import { QUESTIONS_DATABASE } from './questionsData';
 
 /**
  * الأسئلة الشائعة: the 5 ideas the assessments book asks most in each lesson (weekly + monthly tests).
- * Grouped by reading all 547 questions, since the book rarely repeats a question word for word.
+ * Grouped by reading all 572 questions, since the book rarely repeats a question word for word.
  * A key is a question id, or "id#n" for part n of a question that packs several questions together.
  */
 interface Idea {
@@ -111,7 +111,7 @@ export const COMMON_IDEAS: Record<string, Idea[]> = {
     {
       title: 'ما المقصود بسد مأرب؟ وما نتائج انهياره؟ ودلل على براعة اليمنيين في العمارة.',
       answer: ['u2_p23_marib_def', 'u1_p20_l2_marib_collapse', 'u2_p22_test_a5_yemen_architecture'],
-      asked: ['u2_p23_marib_def', 'u1_p20_l2_marib_collapse', 'u2_p22_test_a5_yemen_architecture', 'u2_p31_monthly_why_4', `${PROOF}#3`],
+      asked: ['u2_p23_marib_def', 'u1_p20_l2_marib_collapse', 'u2_p22_test_a5_yemen_architecture', 'u2_p31_monthly_why_4', 'u2_p21_hw_architecture_proof', `${PROOF}#3`],
     },
     {
       title: 'بم تفسر: تقدم الزراعة في اليمن قديمًا؟',
@@ -163,29 +163,29 @@ export const COMMON_IDEAS: Record<string, Idea[]> = {
   ],
   u2_l4: [
     {
+      title: 'دلل: اهتم المسلمون بالعلم والعلماء (هارون الرشيد مثالًا).',
+      answer: ['u2_p29_science_knowledge', 'u2_p29_harun_rashid'],
+      asked: ['u2_p29_science_knowledge', 'u2_p29_harun_rashid', 'u2_p31_test_c1_science_types', 'u2_p29_science_education_proof', 'u2_p31_test_b5_science_achievements', `${PROOF}#6`, `${PROOF}#8`],
+    },
+    {
       title: 'ما نتائج ضعف الخلفاء؟ وبم تفسر سقوط الدولتين الأموية والعباسية؟',
       answer: ['نتائج ضعف الخلفاء العباسيين|u2_p30_test_a4_abbasid2_weak_res', 'سقوط الدولة الأموية|u2_p31_test_c2_umayyad_fall_why', `سقوط الخلافة العباسية|${WHY}#10`],
       asked: ['u2_p30_test_a4_abbasid2_weak_res', 'u2_p29_abbasid_decline', 'u2_p30_test_b4_umayyad_weak_res', 'u2_p31_test_c2_umayyad_fall_why', `${WHY}#10`],
     },
     {
-      title: 'دلل: اهتم المسلمون بالعلم والعلماء (هارون الرشيد مثالًا).',
-      answer: ['u2_p29_science_knowledge', 'u2_p29_harun_rashid'],
-      asked: ['u2_p29_science_knowledge', 'u2_p29_harun_rashid', 'u2_p31_test_c1_science_types', `${PROOF}#6`, `${PROOF}#8`],
-    },
-    {
       title: 'بم تفسر: ازدهار التجارة في الحضارة الإسلامية؟',
       answer: ['u2_p30_hw1_trade_why'],
-      asked: ['u2_p30_hw1_trade_why', 'u2_p28_islam_trade', 'u2_p30_test_a2_trade_why'],
+      asked: ['u2_p30_hw1_trade_why', 'u2_p28_islam_trade', 'u2_p30_test_a2_trade_why', 'u2_p32_monthly_why_12_trade'],
+    },
+    {
+      title: 'ما العلاقة بين حركة الترجمة والنهضة الأوروبية الحديثة؟',
+      answer: ['u2_p30_hw2_translation_renaissance'],
+      asked: ['u2_p30_hw2_translation_renaissance', 'u2_p31_test_c4_translation_results', `${RELATION}#2`, `${PROOF}#7`],
     },
     {
       title: 'ما عوامل قيام الحضارة الإسلامية وازدهارها؟',
       answer: ['u2_p28_islam_factors'],
       asked: ['u2_p28_islam_factors', 'u2_p30_test_a5_rise_factors_two', `${WHY}#9`],
-    },
-    {
-      title: 'ما العلاقة بين حركة الترجمة والنهضة الأوروبية الحديثة؟',
-      answer: ['u2_p30_hw2_translation_renaissance'],
-      asked: ['u2_p30_hw2_translation_renaissance', `${RELATION}#2`, `${PROOF}#7`],
     },
   ],
   u3_l1: [
@@ -217,14 +217,14 @@ export const COMMON_IDEAS: Record<string, Idea[]> = {
   ],
   u3_l2: [
     {
+      title: 'بم تفسر: ندرة السكان والنبات والحيوان في الصحاري الباردة؟',
+      answer: ['u3_p46_cold_desert_population_why', 'u3_p46_frozen_soil_results'],
+      asked: ['u3_p46_cold_desert_population_why', 'u3_p46_frozen_soil_results', 'u3_p46_climate_cold_desert_proof', 'u3_p46_hw2_cold_desert_biodiversity', 'u3_p47_test_b2_cold_agri_hurdles_why', 'u3_p48_test_c3_few_animals_cold_proof', 'u3_p55_why14_cold_desert_low_pop', 'u3_p55_why15_cold_desert_no_plants', 'u3_p56_proof9_cold_desert_low_biodiversity'],
+    },
+    {
       title: 'خريطة: إلى أي نظام حشائش أو صحارٍ يشير الجزء المظلل؟',
       answer: ['التندرا|u3_p42_tundra_map_dist', 'السافانا والإستبس|u3_p41_hw1_compare_savanna_steppe', 'الصحاري الحارة|u3_p47_test_a1_hot_desert_map', 'وسط آسيا|u3_p47_test_b1_gobi_map'],
       asked: ['u3_p43_test_a1_steppe_map', 'u3_p43_test_b1_savanna_map', 'u3_p44_test_c1_tundra_map', 'u3_p47_test_a1_hot_desert_map', 'u3_p47_test_b1_gobi_map', 'u3_p48_test_c1_map_deserts', 'u3_p53_monthly_map_grass', 'u3_p53_monthly_map_desert'],
-    },
-    {
-      title: 'بم تفسر: ندرة السكان والنبات والحيوان في الصحاري الباردة؟',
-      answer: ['u3_p46_cold_desert_population_why', 'u3_p46_frozen_soil_results'],
-      asked: ['u3_p46_cold_desert_population_why', 'u3_p46_frozen_soil_results', 'u3_p46_climate_cold_desert_proof', 'u3_p47_test_b2_cold_agri_hurdles_why', 'u3_p48_test_c3_few_animals_cold_proof', 'u3_p55_why14_cold_desert_low_pop', 'u3_p55_why15_cold_desert_no_plants', 'u3_p56_proof9_cold_desert_low_biodiversity'],
     },
     {
       title: 'دلل: يتعرض نظام حشائش الإستبس وحيواناته لأخطار عديدة، وقدم مقترحًا لمواجهتها.',
@@ -276,6 +276,11 @@ export const COMMON_IDEAS: Record<string, Idea[]> = {
       asked: ['u4_p62_test_c2_alexandria_build_why', 'u4_p62_test_b5_alexander_admin_proof', 'u4_p59_alexandria_build_why', 'u4_p59_alexander_admin_reorg', 'u4_p67_why10_alexandria_build_why', 'u4_p67_proof5_alexander_admin_reorg'],
     },
     {
+      title: 'أثبت: لم تعتمد بلاد اليونان على الزراعة فقط في اقتصادها.',
+      answer: ['u4_p60_hw2_greece_not_only_agri', 'u4_p67_why9_greece_not_only_agri_why'],
+      asked: ['u4_p60_hw2_greece_not_only_agri', 'u4_p67_why9_greece_not_only_agri_why', 'u4_p59_greece_econ_activity', 'u4_p59_greece_city_impact', 'u4_p61_test_a5_greek_economy_proof'],
+    },
+    {
       title: 'دلل: تأثرت الحضارة اليونانية بالحضارة المصرية في الفن والعلوم والفلسفة.',
       answer: ['u4_p61_greek_egypt_art_proof', 'u4_p61_hw3_greek_science_proof'],
       asked: ['u4_p61_greek_egypt_art_proof', 'u4_p61_hw3_greek_science_proof', 'u4_p67_proof3_greek_art_egyptian', 'u4_p68_proof10_greek_egypt_influence'],
@@ -289,11 +294,6 @@ export const COMMON_IDEAS: Record<string, Idea[]> = {
       title: 'صف موقع بلاد اليونان، وما النتائج المترتبة عليه؟',
       answer: ['u4_p59_greece_location_desc', 'u4_p59_greece_location_results'],
       asked: ['u4_p59_greece_location_desc', 'u4_p59_greece_location_results', 'u4_p62_test_b2_greece_location_why', 'u4_p62_test_c1_greece_continent_dir'],
-    },
-    {
-      title: 'أثبت: لم تعتمد بلاد اليونان على الزراعة فقط في اقتصادها.',
-      answer: ['u4_p60_hw2_greece_not_only_agri', 'u4_p67_why9_greece_not_only_agri_why'],
-      asked: ['u4_p60_hw2_greece_not_only_agri', 'u4_p67_why9_greece_not_only_agri_why', 'u4_p59_greece_econ_activity', 'u4_p59_greece_city_impact'],
     },
   ],
   u4_l2: [

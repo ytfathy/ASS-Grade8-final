@@ -95,6 +95,9 @@ export const SolutionGuide: React.FC = () => {
 
               {isExpanded && (
                 <div className="p-5 bg-slate-50 border-t border-slate-200/80 space-y-3 text-xs sm:text-sm">
+                  {q.imageUrl && (
+                    <img src={q.imageUrl} alt="الخريطة أو الصورة الخاصة بالسؤال" className="w-full max-h-96 object-contain bg-white rounded-xl border border-slate-200" />
+                  )}
                   <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-950">
                     <div className="font-black mb-1 text-emerald-800">✅ الإجابة النموذجية المعتمدة:</div>
                     <div className="font-bold leading-relaxed">{q.correctAnswer}</div>

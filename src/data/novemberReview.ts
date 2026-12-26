@@ -173,7 +173,6 @@ export function buildNovemberReview(random: () => number = Math.random): { title
           subPrompt: undefined,
           passage: undefined,
           imageUrl: undefined,
-          pageCrop: undefined,
           mapFeatures: undefined,
           options: isTf ? [TRUE, FALSE] : shuffleOptions(item.o, random),
           correctAnswer: correct,

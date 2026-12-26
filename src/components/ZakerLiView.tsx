@@ -18,7 +18,6 @@ interface ZakerLiViewProps {
     studentAnswer: string,
     evaluation?: AnswerEvaluationResult
   ) => void;
-  onOpenTextbookPage?: (page: number) => void;
   onOpenAdminDashboard?: () => void;
   onGoHome?: () => void;
   initialMode?: 'infographic' | 'summary' | 'quiz' | 'poster';
@@ -31,7 +30,6 @@ export const ZakerLiView: React.FC<ZakerLiViewProps> = ({
   selectedLessonId,
   onSelectLesson,
   onAnswerSubmit,
-  onOpenTextbookPage,
   onOpenAdminDashboard,
   onGoHome,
   initialMode = 'infographic',
@@ -591,17 +589,6 @@ export const ZakerLiView: React.FC<ZakerLiViewProps> = ({
                   <span className="text-xs font-black tracking-wider uppercase text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/60">
                     الفكرة المحورية للدرس
                   </span>
-                  {activeInfographic.pagesRange && onOpenTextbookPage && (
-                    <button
-                      onClick={() => {
-                        const pageNum = parseInt(activeInfographic.pagesRange.replace(/[^0-9]/g, '')) || 2;
-                        onOpenTextbookPage(pageNum);
-                      }}
-                      className="text-xs font-bold text-blue-700 hover:text-blue-900 flex items-center gap-1 cursor-pointer bg-blue-50 hover:bg-blue-100 px-3 py-1 rounded-xl transition-all"
-                    >
-                      <span>📖 تصفح في كتاب الوزارة ({activeInfographic.pagesRange})</span>
-                    </button>
-                  )}
                 </div>
 
                 <h3 className="text-xl sm:text-2xl font-black text-slate-900 leading-tight">
@@ -1195,7 +1182,10 @@ export const ZakerLiView: React.FC<ZakerLiViewProps> = ({
                       </span>
                     </div>
 
-                    <h4 className="text-base sm:text-lg lg:text-xl font-black text-slate-950 leading-relaxed">
+                    {q.imageUrl && (
+                      <img src={q.imageUrl} alt="الخريطة أو الصورة الخاصة بالسؤال" className="w-full max-h-96 object-contain bg-white rounded-2xl border border-slate-200" />
+                    )}
+                    <h4 className="whitespace-pre-line text-base sm:text-lg lg:text-xl font-black text-slate-950 leading-relaxed">
                       {q.prompt}
                     </h4>
 

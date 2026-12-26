@@ -2,9 +2,8 @@ import React, { useRef, useState } from 'react';
 import { AnswerEvaluationResult, Question } from '../types/assessment';
 import { evaluateStudentAnswer } from '../services/answerEvaluationService';
 import { soundEffects } from '../utils/soundEffects';
-import { TextbookPageModal } from './TextbookPageModal';
 import { LessonPosterModal } from './LessonPosterModal';
-import { Maximize2, ZoomIn, BookOpen, Loader2, RefreshCw, Sparkles, AlertTriangle, Edit3 } from 'lucide-react';
+import { Loader2, RefreshCw, Sparkles, AlertTriangle, Edit3 } from 'lucide-react';
 
 interface QuestionCardProps {
   question: Question;
@@ -58,7 +57,6 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   const [isEvaluating, setIsEvaluating] = useState<boolean>(false);
   const [evaluationError, setEvaluationError] = useState<string | null>(null);
   const [revealedHint, setRevealedHint] = useState<boolean>(false);
-  const [showPageModal, setShowPageModal] = useState<boolean>(false);
   const [showPosterModal, setShowPosterModal] = useState<boolean>(false);
   const textInputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -124,13 +122,6 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 mb-6 transition-all hover:shadow-md">
-      {/* Textbook Page Lightbox Modal */}
-      <TextbookPageModal
-        initialPage={question.sourcePage || (question.pageCrop ? question.pageCrop.pageNumber : 1)}
-        isOpen={showPageModal}
-        onClose={() => setShowPageModal(false)}
-      />
-
       {/* Lesson in a Picture Lightbox Modal (الدرس في صورة) */}
       <LessonPosterModal
         initialLessonId={question.lessonId}
@@ -172,15 +163,6 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             <span>🖼️</span>
             <span>الدرس في صورة</span>
           </button>
-          <button
-            type="button"
-            onClick={() => setShowPageModal(true)}
-            className="flex items-center gap-1.5 text-blue-800 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer shadow-2xs"
-            title="فتح صفحة الكتاب المدرسي كاملة بدقة فائقة"
-          >
-            <BookOpen className="w-4 h-4 text-blue-600" />
-            <span>ص {question.sourcePage} بالكتاب الأصلي</span>
-          </button>
         </div>
       </div>
 
@@ -190,72 +172,23 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         <span>{question.unitTitle} • {question.lessonTitle}</span>
       </div>
 
+      {/* Picture or map first, its question underneath */}
+      {question.imageUrl && (
+        <img
+          src={question.imageUrl}
+          alt="الخريطة أو الصورة الخاصة بالسؤال"
+          className="my-4 w-full max-h-96 object-contain bg-white rounded-2xl border border-slate-200"
+        />
+      )}
+
       {/* Main Prompt */}
-      <h3 className="text-lg sm:text-xl lg:text-2xl font-black text-slate-950 mb-3.5 leading-relaxed tracking-tight">
+      <h3 className="whitespace-pre-line text-lg sm:text-xl lg:text-2xl font-black text-slate-950 mb-3.5 leading-relaxed tracking-tight">
         {question.prompt}
       </h3>
 
       {question.subPrompt && (
         <div className="p-3.5 bg-amber-50/80 border border-amber-200 rounded-2xl text-amber-950 text-sm sm:text-base mb-4 leading-relaxed font-semibold">
           💡 <span className="font-black">إرشاد السؤال:</span> {question.subPrompt}
-        </div>
-      )}
-
-      {/* Visual illustration / Map cropped from official textbook page */}
-      {question.pageCrop && (
-        <div className="my-4 rounded-2xl overflow-hidden border-2 border-amber-300 shadow-md bg-white">
-          <div className="bg-gradient-to-r from-amber-100 to-amber-50 px-3 py-2 border-b border-amber-200 text-xs font-bold text-amber-900 flex items-center justify-between">
-            <span className="flex items-center gap-1.5">
-              <span>🗺️</span>
-              <span>خريطة / شكل توضيحي من الكتاب الأصلي (صفحة {question.pageCrop.pageNumber})</span>
-            </span>
-            <button
-              type="button"
-              onClick={() => setShowPageModal(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-600 hover:bg-amber-700 active:scale-95 text-white rounded-lg text-xs font-bold transition-all shadow-sm cursor-pointer"
-            >
-              <Maximize2 className="w-3.5 h-3.5" />
-              <span>تكبير الصفحة بالكامل بدقة عالية</span>
-            </button>
-          </div>
-          <div 
-            onClick={() => setShowPageModal(true)}
-            title="انقر لتكبير وتصفح الخريطة بالكامل بدقة فائقة"
-            className="w-full relative overflow-hidden bg-slate-100 flex items-start justify-center cursor-pointer group"
-            style={{
-              height: '300px'
-            }}
-          >
-            <img
-              src={`/assets/pages/page_${question.pageCrop.pageNumber}.jpg`}
-              alt={`خريطة توضيحية صفحة ${question.pageCrop.pageNumber}`}
-              className="w-full object-cover select-none pointer-events-none transition-transform duration-300 group-hover:scale-[1.02]"
-              style={{
-                transform: `translateY(-${question.pageCrop.top}%)`,
-              }}
-            />
-            <div className="absolute inset-0 bg-blue-950/15 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span className="bg-slate-900/85 backdrop-blur text-white px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-xl">
-                <ZoomIn className="w-4 h-4 text-amber-300" />
-                <span>انقر لفتح الصفحة كاملة والتكبير بحرية</span>
-              </span>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Direct image url if provided */}
-      {question.imageUrl && !question.pageCrop && (
-        <div 
-          className="my-4 rounded-2xl overflow-hidden border border-slate-200 shadow-sm cursor-pointer" 
-          onClick={() => setShowPageModal(true)}
-          title="انقر لتكبير الصورة"
-        >
-          <img
-            src={question.imageUrl}
-            alt="صورة السؤال"
-            className="w-full max-h-72 object-contain bg-slate-50"
-          />
         </div>
       )}
 
